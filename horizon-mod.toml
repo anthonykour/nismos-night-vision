@@ -1,0 +1,14 @@
+id = "nismos_night_vision"
+name = "Nismo's Night Vision"
+version = "1.0.0"
+description = "Toggle personal night vision with /nv."
+authors = ["Nismo6921"]
+# A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
+api = "0.2"
+side = "both"
+# registries: "May add blocks, items, mob effects and entity types to your worlds".
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "e6616008504c0ccf5d47646995371830d823318bf99e4d2a175921e83d22eb532e7ae7e4d508814e4777feea7289ba7b216b1172d94d8d9419e2d287f1e9f33c"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
