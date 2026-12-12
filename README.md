@@ -1,8 +1,8 @@
 # Nismo's Night Vision
 
-**Nismo6921** · v1.0.0 · Horizon Nightly 2026-12-06 (`11cd443`) · Minecraft 26.3
+**Nismo6921** · v1.0.1 · Horizon Nightly 2026-12-06 (`11cd443`) · Minecraft 26.3
 
-[Download nismos_night_vision.hmod](https://github.com/anthonykour/nismos-night-vision/releases/download/v1.0.0/nismos_night_vision.hmod) · [Report a problem](https://github.com/anthonykour/nismos-night-vision/issues/new)
+[Download nismos_night_vision.hmod](https://github.com/anthonykour/nismos-night-vision/releases/download/v1.0.1/nismos_night_vision.hmod) · [Report a problem](https://github.com/anthonykour/nismos-night-vision/issues/new)
 
 Type `/nv` to toggle night vision for yourself. The host saves your preference with your player data and renews a hidden effect while enabled.
 

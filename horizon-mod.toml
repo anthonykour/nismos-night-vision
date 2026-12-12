@@ -1,6 +1,6 @@
 id = "nismos_night_vision"
 name = "Nismo's Night Vision"
-version = "1.0.0"
+version = "1.0.1"
 description = "Toggle personal night vision with /nv."
 authors = ["Nismo6921"]
 # A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
