@@ -40,3 +40,11 @@ set -gx HORIZON_SDK_BASE https://dl.playhorizon.dev
 cargo horizon-mod build --wasm
 cargo horizon-mod fits target/horizon-mod/nismos_night_vision.hmod --build $sdk
 ```
+
+## Multiplayer notice
+
+Night vision starts off for new players. The host must install the mod and the player must opt in with `/nv`. A saved preference can re-enable it on reconnect. Some servers may disallow this feature or flag it through anti-cheat. Check the server rules before use.
+
+## License
+
+© 2026 Nismo6921 · [CC BY-NC-SA 4.0](LICENSE) for the original mod code and documentation. Third-party components retain their own licenses. See [NOTICE.md](NOTICE.md).
