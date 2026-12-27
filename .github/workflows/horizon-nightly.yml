@@ -26,13 +26,15 @@ jobs:
         run: |
           set -euo pipefail
           unset HORIZON_SDK_BASE
-          cargo horizon-mod update --horizon nightly
-          sdk=$(jq -er '.build.commit' .horizon/sdk/sdk.json)
-          rust=$(jq -er '.toolchain.rust' .horizon/sdk/sdk.json)
+          probe=$(mktemp -d)/sdk_probe
+          cargo horizon-mod new "$probe" --template wasm --horizon nightly
+          sdk=$(jq -er '.build.commit' "$probe/.horizon/sdk/sdk.json")
+          rust=$(jq -er '.toolchain.rust' "$probe/.horizon/sdk/sdk.json")
           [[ "$sdk" =~ ^[a-f0-9]{40}$ && "$rust" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "SDK $sdk / Rust $rust"
           rustup toolchain install "$rust" --profile minimal --component rust-src --target wasm32-unknown-unknown
           export RUSTUP_TOOLCHAIN="$rust"
+          cargo horizon-mod update --horizon "$sdk"
           cargo horizon-mod build --wasm
           file=target/horizon-mod/$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml","rb"))["id"])').hmod
           cargo horizon-mod check "$file"
