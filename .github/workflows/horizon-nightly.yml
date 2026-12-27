@@ -1,0 +1,41 @@
+name: Horizon nightly WASM
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 4,10,16,22 * * *'
+  push:
+    branches: [maintenance/nightly-wasm]
+permissions:
+  contents: read
+concurrency:
+  group: horizon-nightly-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.event.repository.visibility == 'public' && github.repository_owner == 'anthonykour' && !github.event.repository.fork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Horizon tooling
+        run: cargo +stable install --locked --git https://github.com/horizon-rust/horizon --rev 0342a42bd8279d6d5ba4b06ef6f3271b797f5667 cargo-horizon-mod
+      - name: Resolve nightly and test a fresh WASM build
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset HORIZON_SDK_BASE
+          cargo horizon-mod update --horizon nightly
+          sdk=$(jq -er '.build.commit' .horizon/sdk/sdk.json)
+          rust=$(jq -er '.toolchain.rust' .horizon/sdk/sdk.json)
+          [[ "$sdk" =~ ^[a-f0-9]{40}$ && "$rust" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "SDK $sdk / Rust $rust"
+          rustup toolchain install "$rust" --profile minimal --component rust-src --target wasm32-unknown-unknown
+          export RUSTUP_TOOLCHAIN="$rust"
+          cargo horizon-mod build --wasm
+          file=target/horizon-mod/$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml","rb"))["id"])').hmod
+          cargo horizon-mod check "$file"
+          cargo horizon-mod fits "$file" --build "$sdk"
+          sha256sum "$file"
+          echo "Verified $(basename "$file") against $sdk using Rust $rust" >> "$GITHUB_STEP_SUMMARY"
