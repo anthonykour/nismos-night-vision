@@ -1,8 +1,10 @@
 # Nismo's Night Vision
 
-**Nismo6921** · v1.0.1 · Horizon Nightly 2026-12-06 (`11cd443`) · Minecraft 26.3
+**Build candidate 1.0.2** — Pending gameplay testing.
 
-[Download nismos_night_vision.hmod](https://github.com/anthonykour/nismos-night-vision/releases/download/v1.0.1/nismos_night_vision.hmod) · [Report a problem](https://github.com/anthonykour/nismos-night-vision/issues/new)
+**Nismo6921** · v1.0.2 · Horizon Nightly 2026-12-25 (`0342a42`) · Minecraft 26.4.1
+
+[Previous published release](https://github.com/anthonykour/nismos-night-vision/releases/download/v1.0.1/nismos_night_vision.hmod) · [Report a problem](https://github.com/anthonykour/nismos-night-vision/issues/new)
 
 Type `/nv` to toggle night vision for yourself. The host saves your preference with your player data and renews a hidden effect while enabled.
 
@@ -34,9 +36,9 @@ Use the matching Horizon SDK and Rust 1.99.1. From the repository root in fish:
 ```fish
 rustup toolchain install 1.99.1 --component rust-src --target wasm32-unknown-unknown
 rustup override set 1.99.1
-set sdk 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be
-cargo install --locked --git https://gitlab.com/horizon-rust/horizon --rev $sdk cargo-horizon-mod
-set -gx HORIZON_SDK_BASE https://dl.playhorizon.dev
+set sdk 0342a42bd8279d6d5ba4b06ef6f3271b797f5667
+cargo install --locked --git https://github.com/horizon-rust/horizon --rev $sdk cargo-horizon-mod
+set -e HORIZON_SDK_BASE
 cargo horizon-mod build --wasm
 cargo horizon-mod fits target/horizon-mod/nismos_night_vision.hmod --build $sdk
 ```
