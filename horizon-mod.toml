@@ -8,3 +8,7 @@ api = "0.2"
 side = "both"
 # registries: "May add blocks, items, mob effects and entity types to your worlds".
 capabilities = ["registries"]
+
+[wasm]
+sha512 = "b77a9f6798feb148e41113eb8164c268b89e90e18966085339cc8f8cb58c609cfe8e54d56e139ed9a92792df11f5a6c7cda8da27bccafb5a7330bdf9e2e965f4"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
